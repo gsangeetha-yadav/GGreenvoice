@@ -3,162 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenGrocer | Smart Shop Management</title>
+<title>GreenGrocer - Every Shop Deserves Intelligence</title>
 <style>
 :root{
-  --green:#416b54;
-  --dark:#294b39;
-  --sage:#eaf1e9;
-  --pink:#f8e9ec;
-  --gold:#c6a15b;
-  --bg:#f7f8f5;
-  --white:#fff;
-  --text:#26362d;
-  --muted:#78847c;
-  --red:#bd5555;
-  --shadow:0 5px 22px rgba(40,70,50,.07);
+ --green:#426b55;--dark:#294a39;--sage:#eaf2e9;
+ --pink:#f8e9ed;--gold:#c6a15b;--bg:#f7f8f5;
+ --white:#fff;--text:#29372f;--muted:#78847c;
+ --red:#b94f4f;--shadow:0 5px 22px rgba(40,70,50,.07)
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-button:disabled{opacity:.5;cursor:not-allowed}
-#login{
- min-height:100vh;display:flex;align-items:center;justify-content:center;
- padding:20px;background:linear-gradient(135deg,#e9f1e8,#f8e8ec)
-}
-.login-card{
- width:100%;max-width:420px;background:white;padding:32px;
- border-radius:22px;box-shadow:var(--shadow)
-}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#eaf2e9,#f8e9ed);display:flex;align-items:center;justify-content:center;z-index:100;font-size:34px;font-weight:bold;color:var(--green)}
+#login{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#eaf2e9,#f8e9ed)}
+.login-card{background:white;padding:32px;border-radius:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
 .logo{font-size:28px;font-weight:800;color:var(--green)}
 .tagline{color:var(--muted);margin:8px 0 25px}
-.field{margin:14px 0}
+.field{margin:13px 0}
 label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-input{
- width:100%;padding:12px;border:1px solid #dce5dc;border-radius:9px;
- outline:none;background:#fff;color:var(--text)
-}
-input:focus{border-color:var(--green)}
-.primary{
- background:var(--green);color:white;border:0;padding:12px 17px;
- border-radius:9px;font-weight:bold
-}
+input,select{width:100%;padding:11px;border:1px solid #dce5dc;border-radius:9px;background:white;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.primary{background:var(--green);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:bold}
 .primary:hover{background:var(--dark)}
+.secondary{background:var(--sage);color:var(--dark);border:0;padding:10px 13px;border-radius:9px}
+.danger{background:#faeeee;color:var(--red);border:0;padding:8px 10px;border-radius:8px}
 .full{width:100%}
-.error{color:var(--red);font-size:13px;margin-top:10px}
+.error{font-size:13px;color:var(--red);margin-top:9px}
 #app{display:none;min-height:100vh}
-.sidebar{
- position:fixed;left:0;top:0;bottom:0;width:230px;
- background:white;padding:24px 16px;box-shadow:var(--shadow);z-index:10
-}
-.brand{font-size:23px;font-weight:800;color:var(--green);padding:4px 9px}
-.brand small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:6px}
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:225px;background:white;padding:23px 16px;box-shadow:var(--shadow);z-index:10}
+.brand{font-size:23px;font-weight:800;color:var(--green);padding:4px 8px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:5px}
 .menu-title{font-size:10px;letter-spacing:2px;color:#9aa39c;margin:35px 10px 12px}
 .nav{display:grid;gap:8px}
-.nav button{
- border:0;background:transparent;text-align:left;padding:14px;
- border-radius:10px;color:#59675e;font-weight:600
-}
+.nav button{background:transparent;border:0;text-align:left;padding:14px;border-radius:10px;color:#59675e;font-weight:600}
 .nav button.active,.nav button:hover{background:var(--sage);color:var(--dark)}
-.main{margin-left:230px;padding:26px;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.main{margin-left:225px;padding:25px;max-width:1650px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
 .topbar h2{margin:0;font-size:24px}
 .muted{font-size:13px;color:var(--muted)}
 .profile{display:flex;align-items:center;gap:9px;background:white;padding:8px 13px;border-radius:30px}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--green);font-weight:bold}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 h3{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:white;padding:19px;border-radius:15px;box-shadow:var(--shadow);margin-bottom:16px}
-.metric-icon{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:white;padding:18px;border-radius:15px;box-shadow:var(--shadow);margin-bottom:16px}
 .metric-label{font-size:13px;color:var(--muted)}
 .metric-value{font-size:25px;font-weight:800;color:var(--dark);margin-top:9px}
+.metric-icon{font-size:22px;margin-bottom:10px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 13px}
 .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
 .form-grid .field{margin:0}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0ed;font-size:13px}
-th{background:#f4f7f3;color:#657268}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #edf0ed;font-size:13px}
+th{background:#f3f7f2;color:#647269}
 .table-wrap{overflow-x:auto}
-.empty{text-align:center;padding:23px;color:var(--muted)}
-.tabs,.quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tabs button,.quick-actions button{
- border:1px solid #dce5dc;background:white;color:var(--green);
- padding:9px 13px;border-radius:8px
-}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+.tabs,.quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button,.quick-actions button{border:1px solid #dce5dc;background:white;color:var(--green);padding:9px 13px;border-radius:8px}
 .tabs button.active,.quick-actions button:hover{background:var(--green);color:white}
-.small-btn{border:0;background:var(--sage);color:var(--dark);padding:7px 10px;border-radius:7px}
-.badge{background:var(--sage);color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px}
-.low{background:#faeeee;color:var(--red)}
+.badge{display:inline-block;background:var(--sage);color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px}
+.badge.red{background:#faeeee;color:var(--red)}
 .ai-box{background:linear-gradient(120deg,#edf4ed,#faedef)}
-.chat-log{height:230px;overflow:auto;padding:12px;background:#fff;border-radius:10px;margin:13px 0}
+.chat-log{height:220px;overflow:auto;background:white;border-radius:10px;padding:12px;margin:13px 0}
 .message{max-width:88%;padding:10px 13px;border-radius:12px;margin:8px 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
-.bot{background:#eaf1e9}
-.user{background:#f8e9ec;margin-left:auto}
-.chat-controls{display:flex;gap:8px}
-.chat-controls input{flex:1;min-width:0}
+.bot{background:#eaf1e9}.user{background:#f8e9ed;margin-left:auto}
+.chat-controls{display:flex;gap:8px}.chat-controls input{flex:1;min-width:0}
 .status{font-size:12px;color:var(--muted);margin-top:8px}
-.toast{
- position:fixed;bottom:20px;right:20px;background:var(--dark);
- color:white;padding:13px 18px;border-radius:10px;display:none;z-index:30;
- box-shadow:var(--shadow);max-width:90%
-}
-.action-card{background:#f5f8f3;border-radius:11px;padding:14px;margin-bottom:10px}
-@media(max-width:900px){
- .sidebar{width:185px}.main{margin-left:185px;padding:18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.action-card{background:#f5f8f3;padding:13px;border-radius:10px;margin:9px 0}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--dark);color:white;padding:13px 18px;border-radius:10px;display:none;z-index:50;max-width:90%}
+.chart{display:flex;align-items:end;gap:9px;height:180px;padding:12px 4px;border-bottom:1px solid #ddd;overflow-x:auto}
+.bar-wrap{min-width:35px;flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}
+.bar{width:70%;max-width:38px;background:#8eae94;border-radius:6px 6px 0 0;min-height:2px}
+.bar-label{font-size:10px;color:var(--muted)}
+@media(max-width:950px){.sidebar{width:185px}.main{margin-left:185px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
- .sidebar{position:sticky;top:0;width:100%;height:auto;padding:11px}
- .brand{font-size:19px}.brand small{display:none}
- .menu-title{display:none}
- .nav{display:flex;overflow-x:auto;margin-top:10px;gap:5px}
+ .sidebar{position:sticky;top:0;width:100%;height:auto;padding:10px}
+ .brand{font-size:19px}.brand small,.menu-title{display:none}
+ .nav{display:flex;overflow-x:auto;gap:4px;margin-top:10px}
  .nav button{white-space:nowrap;padding:10px;font-size:12px}
- .main{margin:0;padding:14px}
- .topbar h2{font-size:19px}
- .profile{font-size:12px}
+ .main{margin:0;padding:13px}
+ .topbar h2{font-size:19px}.profile{font-size:12px}
  .form-grid{grid-template-columns:1fr}
- .grid{gap:9px}
- .card{padding:14px}
+ .grid{gap:9px}.card{padding:13px}
  .metric-value{font-size:21px}
 }
 </style>
 </head>
 <body>
 
-<!-- REGISTRATION -->
+<div id="splash">🌿 GreenGrocer</div>
+
 <section id="login">
  <div class="login-card">
   <div class="logo">🌿 GreenGrocer</div>
   <div class="tagline">Every Shop Deserves Intelligence</div>
   <form id="registerForm">
-   <div class="field">
-    <label>Full Name *</label>
-    <input id="regName" required placeholder="Enter your full name">
-   </div>
-   <div class="field">
-    <label>Email (Optional)</label>
-    <input id="regEmail" type="email" placeholder="Enter your email">
-   </div>
-   <div class="field">
-    <label>Mobile Number *</label>
-    <input id="regMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
-   </div>
+   <div class="field"><label>Full Name *</label><input id="regName" required placeholder="Enter your full name"></div>
+   <div class="field"><label>Email (Optional)</label><input id="regEmail" type="email" placeholder="Email address"></div>
+   <div class="field"><label>Mobile Number *</label><input id="regMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number"></div>
    <button class="primary full">Get Started →</button>
    <div class="error" id="loginError"></div>
   </form>
-  <p class="muted">Manage your shop. Understand your business. Grow with confidence.</p>
+  <p class="muted">A smarter way to manage your shop.</p>
  </div>
 </section>
 
-<!-- MAIN APPLICATION -->
 <div id="app">
  <aside class="sidebar">
-  <div class="brand">🌿 GreenGrocer<small>Smart Shop Management</small></div>
+  <div class="brand">🌿 GreenGrocer<small>Every Shop Deserves Intelligence</small></div>
   <div class="menu-title">MAIN MENU</div>
   <nav class="nav">
    <button class="active" data-page="dashboard" onclick="go('dashboard')">▦ Dashboard</button>
@@ -171,215 +125,258 @@ th{background:#f4f7f3;color:#657268}
 
  <main class="main">
   <header class="topbar">
-   <div>
-    <h2 id="greeting">Welcome!</h2>
-    <div class="muted" id="todayLabel"></div>
-   </div>
-   <div class="profile">
-    <div class="avatar" id="avatar">A</div>
-    <span id="profileName">Shop Owner</span>
-   </div>
+   <div><h2 id="greeting">Welcome!</h2><div class="muted" id="todayLabel"></div></div>
+   <div class="profile"><div class="avatar" id="avatar">A</div><span id="profileName"></span></div>
   </header>
 
   <!-- DASHBOARD -->
   <section class="page active" id="page-dashboard">
-   <div class="section-head">
-    <div><h3>Shop Overview</h3><div class="muted">Your business at a glance</div></div>
-   </div>
-   <div class="grid">
-    <div class="card"><div class="metric-icon">💰</div><div class="metric-label">Today's Sales</div><div class="metric-value" id="dashToday">₹0</div></div>
-    <div class="card"><div class="metric-icon">🧾</div><div class="metric-label">Transactions</div><div class="metric-value" id="dashTransactions">0</div></div>
-    <div class="card"><div class="metric-icon">📦</div><div class="metric-label">Products</div><div class="metric-value" id="dashProducts">0</div></div>
-    <div class="card"><div class="metric-icon">⚠️</div><div class="metric-label">Low Stock</div><div class="metric-value" id="dashLow">0</div></div>
+   <div class="section-head"><div><h3>Shop Overview</h3><div class="muted">Your business at a glance</div></div>
+    <select id="language" style="max-width:145px" onchange="changeLanguage()">
+     <option value="en-IN">English</option><option value="kn-IN">ಕನ್ನಡ</option>
+     <option value="hi-IN">हिन्दी</option><option value="te-IN">తెలుగు</option>
+     <option value="ta-IN">தமிழ்</option>
+    </select>
    </div>
 
-   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div class="card"><div class="metric-label">Outstanding Udhaar</div><div class="metric-value" id="dashCredit">₹0</div></div>
-    <div class="card"><div class="metric-label">Inventory Units</div><div class="metric-value" id="dashUnits">0</div></div>
-   </div>
-
+   <!-- SHOPAI ABOVE THE DASHBOARD CARDS -->
    <div class="card ai-box">
     <h3>✨ ShopAI Assistant</h3>
     <div class="muted">Speak or type to manage your shop</div>
     <div class="chat-log" id="chatLog">
-     <div class="message bot">Hello! I'm ShopAI. I can help you check stock, record sales, view reports and navigate your shop.</div>
+     <div class="message bot">Hello! I am ShopAI. Say "ShopAI" or "Shopper" after starting voice listening. I can help record sales, check stock, manage Udhaar and answer shop questions.</div>
     </div>
     <div class="chat-controls">
-     <input id="aiInput" placeholder="Try: Sell 2 rice for 120">
-     <button class="small-btn" onclick="listenAI()" title="Voice input">🎙</button>
+     <input id="aiInput" placeholder="Ask ShopAI... e.g. Sell 2 rice for 120">
+     <button class="secondary" onclick="listenAI()">🎙 Voice</button>
      <button class="primary" onclick="sendAI()">Send</button>
     </div>
-    <div class="status" id="aiStatus">Voice input requires microphone permission.</div>
-    <div class="muted" style="margin-top:13px">Try: Open Stock · Show Daily Sales · Show Monthly Sales · Sell 2 rice for 120</div>
+    <div class="status" id="aiStatus">Voice listening starts when you press the microphone button.</div>
+    <div class="muted" style="margin-top:10px">Try: "ShopAI, how much did I earn today?" · "Sell 2 rice for 120" · "Open Stock"</div>
    </div>
 
+   <div class="grid">
+    <div class="card"><div class="metric-icon">💰</div><div class="metric-label">Today's Revenue</div><div class="metric-value" id="dashToday">₹0</div></div>
+    <div class="card"><div class="metric-icon">🧾</div><div class="metric-label">Today's Transactions</div><div class="metric-value" id="dashTransactions">0</div></div>
+    <div class="card"><div class="metric-icon">📦</div><div class="metric-label">Products</div><div class="metric-value" id="dashProducts">0</div></div>
+    <div class="card"><div class="metric-icon">⚠️</div><div class="metric-label">Low Stock</div><div class="metric-value" id="dashLow">0</div></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card"><div class="metric-label">Outstanding Udhaar</div><div class="metric-value" id="dashCredit">₹0</div></div>
+    <div class="card"><div class="metric-label">Inventory Units</div><div class="metric-value" id="dashUnits">0</div></div>
+   </div>
    <div class="card">
     <h3>⚡ Quick Actions</h3>
     <div class="quick-actions">
      <button onclick="go('sales')">＋ Record Sale</button>
      <button onclick="go('stock')">＋ Add Stock</button>
-     <button onclick="go('udhaar')">＋ Add Udhaar</button>
+     <button onclick="go('udhaar')">＋ Customer Udhaar</button>
      <button onclick="go('reports')">View Reports</button>
     </div>
    </div>
-
-   <div class="card">
-    <h3>Recent Sales</h3>
-    <div class="table-wrap"><table>
-     <thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead>
-     <tbody id="recentSales"></tbody>
-    </table></div>
-   </div>
+   <div class="card"><h3>Recent Sales</h3><div class="table-wrap"><table>
+    <thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th><th>Date & Time</th></tr></thead>
+    <tbody id="recentSales"></tbody>
+   </table></div></div>
   </section>
 
   <!-- SALES -->
   <section class="page" id="page-sales">
    <h3>Sales Management</h3>
    <div class="card">
-    <h3>Record a Sale</h3>
+    <h3>Record Sales</h3>
     <form id="saleForm">
      <div class="form-grid">
       <div class="field"><label>Product Name</label><input id="saleProduct" list="productList" required placeholder="Exact product name"><datalist id="productList"></datalist></div>
       <div class="field"><label>Quantity</label><input id="saleQty" type="number" min="1" step="1" required></div>
-      <div class="field"><label>Total Selling Price (₹)</label><input id="saleAmount" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label>Total Amount (₹)</label><input id="saleAmount" type="number" min="0.01" step="0.01" required></div>
      </div>
-     <button class="primary" style="margin-top:15px">Record Sale</button>
+     <button class="primary" style="margin-top:14px">Record Sale</button>
     </form>
-    <p class="muted">A valid sale automatically reduces the available stock.</p>
+    <p class="muted">Date and exact time are automatically recorded. Inventory decreases after a successful sale.</p>
    </div>
-
    <div class="card">
-    <h3>Sales Ledger</h3>
+    <h3>Sales Records</h3>
     <div class="tabs">
-     <button class="active" data-tab="daily" onclick="salesTab('daily')">Daily Sales</button>
-     <button data-tab="monthly" onclick="salesTab('monthly')">Monthly Sales</button>
+     <button class="active" data-tab="daily" onclick="salesTab('daily')">Daily Calculation</button>
+     <button data-tab="monthly" onclick="salesTab('monthly')">Monthly Report</button>
      <button data-tab="datewise" onclick="salesTab('datewise')">Date-wise History</button>
      <button data-tab="all" onclick="salesTab('all')">All Sales</button>
     </div>
     <div id="sales-daily">
      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <div class="card"><div class="metric-label">Transactions Today</div><div class="metric-value" id="dailyCount">0</div></div>
-      <div class="card"><div class="metric-label">Today's Revenue</div><div class="metric-value" id="dailyRevenue">₹0</div></div>
+      <div class="card"><div class="metric-label">Total Revenue Today</div><div class="metric-value" id="dailyRevenue">₹0</div></div>
      </div>
-     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead><tbody id="dailyTable"></tbody></table></div>
+     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th><th>Date & Time</th></tr></thead><tbody id="dailyTable"></tbody></table></div>
     </div>
     <div id="sales-monthly" class="hidden">
      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div class="card"><div class="metric-label">Transactions</div><div class="metric-value" id="monthCount">0</div></div>
-      <div class="card"><div class="metric-label">Revenue</div><div class="metric-value" id="monthRevenue">₹0</div></div>
+      <div class="card"><div class="metric-label">Monthly Transactions</div><div class="metric-value" id="monthCount">0</div></div>
+      <div class="card"><div class="metric-label">Monthly Revenue</div><div class="metric-value" id="monthRevenue">₹0</div></div>
      </div>
-     <div class="table-wrap"><table><thead><tr><th>Month</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="monthlyTable"></tbody></table></div>
+     <div class="table-wrap"><table><thead><tr><th>Month</th><th>Transactions</th><th>Total Revenue</th><th>Top Product</th></tr></thead><tbody id="monthlyTable"></tbody></table></div>
     </div>
     <div id="sales-datewise" class="hidden">
-     <div class="field" style="max-width:250px"><label>Select Date</label><input type="date" id="historyDate"></div>
+     <div class="form-grid">
+      <div class="field"><label>Choose Date</label><input type="date" id="historyDate"></div>
+      <div class="field"><label>Choose Month</label><input type="month" id="historyMonth"></div>
+     </div>
      <div class="metric-label" id="historyCount">0 transactions</div>
      <div class="metric-value" id="historyRevenue">₹0</div>
-     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th><th>Date & Time</th></tr></thead><tbody id="historyTable"></tbody></table></div>
     </div>
     <div id="sales-all" class="hidden">
-     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Amount</th><th>Date & Time</th></tr></thead><tbody id="allSalesTable"></tbody></table></div>
-     <button class="small-btn" onclick="exportCSV()">Download Sales CSV</button>
+     <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th><th>Date & Time</th></tr></thead><tbody id="allSalesTable"></tbody></table></div>
+     <button class="secondary" onclick="exportCSV('sales')">Export Sales CSV</button>
     </div>
    </div>
   </section>
 
-  <!-- STOCK -->
+  <!-- STOCK AND SUPPLIERS -->
   <section class="page" id="page-stock">
    <h3>Stock Management</h3>
    <div class="card">
-    <h3>Add or Update Stock</h3>
+    <h3>Add / Update Stock</h3>
     <form id="stockForm">
      <div class="form-grid">
       <div class="field"><label>Product Name</label><input id="stockName" required></div>
-      <div class="field"><label>Quantity to Add</label><input id="stockQty" type="number" min="1" step="1" required></div>
+      <div class="field"><label>Quantity</label><input id="stockQty" type="number" min="1" step="1" required></div>
       <div class="field"><label>Cost per Unit (₹)</label><input id="stockCost" type="number" min="0" step="0.01" required></div>
+      <div class="field"><label>Expiry Date (Optional)</label><input id="stockExpiry" type="date"></div>
      </div>
-     <button class="primary" style="margin-top:15px">Save Stock</button>
+     <button class="primary" style="margin-top:14px">Save Stock</button>
+    </form>
+    <p class="muted">Stock entry date and time are automatic.</p>
+   </div>
+   <div class="card">
+    <h3>Track Stock</h3>
+    <div class="table-wrap"><table>
+     <thead><tr><th>Product</th><th>Quantity</th><th>Cost / Unit</th><th>Added Date & Time</th><th>Expiry</th><th>Status</th></tr></thead>
+     <tbody id="stockTable"></tbody>
+    </table></div>
+   </div>
+   <div class="card">
+    <h3>Smart Stock Prediction</h3>
+    <p class="muted">Uses your recorded sales and current stock. Predictions improve as you record more transactions.</p>
+    <div id="forecast"></div>
+   </div>
+   <div class="card">
+    <h3>Purchase from Supplier</h3>
+    <form id="purchaseForm">
+     <div class="form-grid">
+      <div class="field"><label>Supplier Name</label><input id="supplierName" required></div>
+      <div class="field"><label>Product</label><input id="purchaseProduct" required></div>
+      <div class="field"><label>Quantity</label><input id="purchaseQty" type="number" min="1" step="1" required></div>
+      <div class="field"><label>Total Cost (₹)</label><input id="purchaseCost" type="number" min="0" step="0.01" required></div>
+      <div class="field"><label>Expiry Date (Optional)</label><input id="purchaseExpiry" type="date"></div>
+     </div>
+     <button class="primary" style="margin-top:14px">Save Purchase & Update Stock</button>
     </form>
    </div>
    <div class="card">
-    <h3>Available Inventory</h3>
-    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Cost per Unit</th><th>Status</th></tr></thead><tbody id="stockTable"></tbody></table></div>
-   </div>
-   <div class="card">
-    <h3>📊 Stock Prediction</h3>
-    <p class="muted">Based on recorded sales in the last 30 days.</p>
-    <div id="forecast"></div>
+    <h3>Supplier Purchase History</h3>
+    <div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Product</th><th>Quantity</th><th>Cost</th><th>Date & Time</th></tr></thead><tbody id="purchaseTable"></tbody></table></div>
    </div>
   </section>
 
   <!-- UDHAAR -->
   <section class="page" id="page-udhaar">
-   <h3>Udhaar Management</h3>
+   <h3>Customer Udhaar Management</h3>
    <div class="card">
-    <h3>Add Customer Credit</h3>
+    <h3>Record Customer Udhaar</h3>
     <form id="creditForm">
      <div class="form-grid">
       <div class="field"><label>Customer Name</label><input id="creditName" required></div>
       <div class="field"><label>Mobile Number</label><input id="creditMobile" maxlength="10" inputmode="numeric" required></div>
+      <div class="field"><label>Product Taken</label><input id="creditProduct" required></div>
+      <div class="field"><label>Product Quantity</label><input id="creditQty" type="number" min="1" step="1" required></div>
       <div class="field"><label>Credit Amount (₹)</label><input id="creditAmount" type="number" min="0.01" step="0.01" required></div>
      </div>
-     <button class="primary" style="margin-top:15px">Add Udhaar</button>
+     <button class="primary" style="margin-top:14px">Save Udhaar</button>
     </form>
+    <p class="muted">The date and time the customer took the product are recorded automatically.</p>
    </div>
    <div class="card">
     <h3>Customer Credit Ledger</h3>
-    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Total Credit</th><th>Outstanding</th><th>Action</th></tr></thead><tbody id="creditTable"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Product</th><th>Quantity</th><th>Amount</th><th>Outstanding</th><th>Taken Date</th><th>Action</th></tr></thead><tbody id="creditTable"></tbody></table></div>
+   </div>
+   <div class="card">
+    <h3>Repayment History</h3>
+    <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Amount Repaid</th><th>Date & Time Returned</th></tr></thead><tbody id="repaymentTable"></tbody></table></div>
    </div>
   </section>
 
-  <!-- REPORTS -->
+  <!-- REPORTS AND CALENDAR -->
   <section class="page" id="page-reports">
-   <h3>Business Reports</h3>
+   <h3>Reports & Business Analysis</h3>
+   <div class="card">
+    <h3>Choose Report Period</h3>
+    <div class="form-grid">
+     <div class="field"><label>Year</label><select id="reportYear"></select></div>
+     <div class="field"><label>Month</label><select id="reportMonth"></select></div>
+     <div class="field"><label>Specific Date (Optional)</label><input type="date" id="reportDate"></div>
+    </div>
+    <button class="primary" style="margin-top:14px" onclick="renderReports()">Generate Report</button>
+   </div>
    <div class="grid">
     <div class="card"><div class="metric-label">Total Revenue</div><div class="metric-value" id="reportRevenue">₹0</div></div>
     <div class="card"><div class="metric-label">Transactions</div><div class="metric-value" id="reportTransactions">0</div></div>
     <div class="card"><div class="metric-label">Units Sold</div><div class="metric-value" id="reportUnits">0</div></div>
     <div class="card"><div class="metric-label">Inventory Units</div><div class="metric-value" id="reportInventory">0</div></div>
    </div>
-   <div class="card"><h3>Daily Summary</h3><div id="reportDaily"></div></div>
-   <div class="card"><h3>Monthly Summary</h3><div id="reportMonthly"></div></div>
-   <button class="primary" onclick="exportCSV()">Download Sales CSV</button>
+   <div class="card">
+    <h3>Monthly Performance</h3>
+    <div id="monthlyChart" class="chart"></div>
+   </div>
+   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card"><div class="metric-label">Top Selling Product</div><div class="metric-value" id="topProduct">—</div></div>
+    <div class="card"><div class="metric-label">Highest Revenue Day</div><div class="metric-value" id="bestDay">—</div></div>
+   </div>
+   <div class="card">
+    <h3>Selected Period Sales</h3>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Revenue</th><th>Date & Time</th></tr></thead><tbody id="reportTable"></tbody></table></div>
+   </div>
+   <div class="card">
+    <h3>Daily Product Analysis</h3>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Total Quantity</th><th>Total Revenue</th></tr></thead><tbody id="productAnalysis"></tbody></table></div>
+   </div>
+   <button class="primary" onclick="exportCSV('sales')">Download Sales CSV</button>
+   <button class="secondary" onclick="exportCSV('purchases')">Download Purchase CSV</button>
   </section>
  </main>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const localDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>localDate(new Date());
-function localDate(d){
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
 const monthKey=d=>d.slice(0,7);
-let data={profile:null,stock:[],sales:[],credits:[]};
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let data={profile:null,stock:[],sales:[],credits:[],repayments:[],purchases:[]};
 
 function loadData(){
- try{
-  const saved=JSON.parse(localStorage.getItem('greengrocer_v2'));
-  if(saved)data={...data,...saved};
- }catch(e){console.error(e)}
+ try{const old=JSON.parse(localStorage.getItem('greengrocer_complete'));if(old)data={...data,...old}}catch(e){console.error(e)}
 }
-function saveData(){localStorage.setItem('greengrocer_v2',JSON.stringify(data))}
-function toast(msg){
- $('toast').textContent=msg;$('toast').style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>$('toast').style.display='none',3000);
+function saveData(){localStorage.setItem('greengrocer_complete',JSON.stringify(data))}
+function toast(s){
+ $('toast').textContent=s;$('toast').style.display='block';
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',3200);
 }
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function register(event){
- event.preventDefault();
- const name=$('regName').value.trim();
- const email=$('regEmail').value.trim();
- const mobile=$('regMobile').value.trim();
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stamp(){return new Date().toISOString()}
+function dateOf(s){return localDate(new Date(s))}
+function dateTime(s){return new Date(s).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function dateLabel(s){return new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+
+/* REGISTRATION */
+function register(e){
+ e.preventDefault();
+ const name=$('regName').value.trim(),email=$('regEmail').value.trim(),mobile=$('regMobile').value.trim();
  if(!name){$('loginError').textContent='Enter your full name.';return}
- if(!/^\d{10}$/.test(mobile)){
-  $('loginError').textContent='Incorrect mobile number. Enter exactly 10 digits.';return;
- }
+ if(!/^\d{10}$/.test(mobile)){$('loginError').textContent='Enter exactly 10 digits for mobile number.';return}
  data.profile={name,email,mobile};saveData();startApp();
 }
 function startApp(){
@@ -387,216 +384,383 @@ function startApp(){
  $('login').style.display='none';$('app').style.display='block';
  $('profileName').textContent=data.profile.name;
  $('greeting').textContent='Welcome, '+data.profile.name+'!';
- $('avatar').textContent=data.profile.name.charAt(0).toUpperCase();
+ $('avatar').textContent=data.profile.name[0].toUpperCase();
  $('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- $('historyDate').value=today();
- refreshAll();
+ $('historyDate').value=today();$('historyMonth').value=monthKey(today());
+ setupReportFilters();refreshAll();
 }
 function go(page){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $('page-'+page).classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='sales')renderSales();
- if(page==='stock')renderStock();
- if(page==='udhaar')renderCredits();
  if(page==='reports')renderReports();
+ if(page==='stock')renderStock();
+ if(page==='sales')renderSales();
+ if(page==='udhaar')renderCredits();
 }
-function addStock(event){
- event.preventDefault();
- const name=$('stockName').value.trim(),qty=Number($('stockQty').value),cost=Number($('stockCost').value);
- if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0){toast('Enter valid stock details.');return}
+
+/* STOCK */
+function addStock(name,qty,cost,expiry,quiet=false){
+ name=String(name||'').trim();qty=Number(qty);cost=Number(cost);
+ if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0){if(!quiet)toast('Enter valid stock details.');return false}
  let p=data.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
- if(p){p.qty+=qty;p.cost=cost}else data.stock.push({name,qty,cost});
- saveData();$('stockForm').reset();refreshAll();toast('Stock added successfully.');
+ const entry={id:Date.now()+'-'+Math.random().toString(36).slice(2),name,qty,cost,expiry:expiry||'',addedAt:stamp()};
+ if(p){p.qty+=qty;p.cost=cost;if(expiry)p.expiry=expiry;p.addedAt=entry.addedAt}
+ else data.stock.push(entry);
+ saveData();refreshAll();if(!quiet)toast('Stock updated successfully.');return true;
 }
-function recordSale(name,qty,amount){
- name=String(name||'').trim();qty=Number(qty);amount=Number(amount);
- if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(amount)||amount<=0){
-  toast('Enter valid sale details.');return false;
+function stockSubmit(e){
+ e.preventDefault();
+ if(addStock($('stockName').value,$('stockQty').value,$('stockCost').value,$('stockExpiry').value,true)){
+  $('stockForm').reset();toast('Stock saved successfully.');
  }
- const p=data.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
- if(!p){toast('No stock available for the exact product: '+name);return false}
- if(p.qty<qty){toast('Only '+p.qty+' units of '+p.name+' are available. Sale not recorded.');return false}
- p.qty-=qty;
- data.sales.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),product:p.name,qty,amount,date:new Date().toISOString()});
- saveData();refreshAll();toast('Sale recorded. Stock automatically updated.');return true;
+}
+function expiryStatus(p){
+ if(!p.expiry)return '<span class="badge">Not entered</span>';
+ const days=Math.ceil((new Date(p.expiry+'T23:59:59')-new Date())/86400000);
+ if(days<0)return '<span class="badge red">Expired</span>';
+ if(days<=7)return '<span class="badge red">Expires in '+days+' days</span>';
+ return '<span class="badge">Valid</span>';
 }
 function renderStock(){
- $('stockTable').innerHTML=data.stock.length?data.stock.map(p=>`<tr>
- <td>${escapeHTML(p.name)}</td><td>${p.qty}</td><td>${money(p.cost)}</td>
- <td><span class="badge ${p.qty<=5?'low':''}">${p.qty<=5?'Low Stock':'Available'}</span></td></tr>`).join(''):'<tr><td colspan="4" class="empty">No stock added yet.</td></tr>';
- $('productList').innerHTML=data.stock.map(p=>`<option value="${escapeHTML(p.name)}"></option>`).join('');
+ $('stockTable').innerHTML=data.stock.length?data.stock.map(p=>{
+  const low=p.qty<=5;
+  return `<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${dateTime(p.addedAt)}</td><td>${p.expiry||'—'}</td><td>${low?'<span class="badge red">Low Stock</span>':'<span class="badge">Available</span>'} ${expiryStatus(p)}</td></tr>`;
+ }).join(''):'<tr><td colspan="6" class="empty">No stock added yet.</td></tr>';
+ $('productList').innerHTML=data.stock.map(p=>`<option value="${esc(p.name)}"></option>`).join('');
  renderPrediction();
-}
-function saleDate(s){return localDate(new Date(s.date))}
-function saleTime(s){return new Date(s.date).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
-function rows(list){
- if(!list.length)return '<tr><td colspan="4" class="empty">No sales found.</td></tr>';
- return list.slice().reverse().map(s=>`<tr><td>${escapeHTML(s.product)}</td><td>${s.qty}</td><td>${money(s.amount)}</td><td>${saleTime(s)}</td></tr>`).join('');
-}
-function salesTab(tab){
- document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- ['daily','monthly','datewise','all'].forEach(t=>$('sales-'+t).classList.toggle('hidden',t!==tab));
- renderSales();
-}
-function renderSales(){
- const daily=data.sales.filter(s=>saleDate(s)===today());
- $('dailyCount').textContent=daily.length;
- $('dailyRevenue').textContent=money(daily.reduce((a,s)=>a+s.amount,0));
- $('dailyTable').innerHTML=rows(daily);
- const months={};
- data.sales.forEach(s=>{const m=monthKey(saleDate(s));(months[m]??=[]).push(s)});
- $('monthCount').textContent=data.sales.length;
- $('monthRevenue').textContent=money(data.sales.reduce((a,s)=>a+s.amount,0));
- $('monthlyTable').innerHTML=Object.keys(months).sort().reverse().map(m=>{
-  const list=months[m],total=list.reduce((a,s)=>a+s.amount,0);
-  return `<tr><td>${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</td><td>${list.length}</td><td>${money(total)}</td></tr>`;
- }).join('')||'<tr><td colspan="3" class="empty">No monthly sales yet.</td></tr>';
- openDate();
- $('allSalesTable').innerHTML=rows(data.sales);
-}
-function openDate(){
- const d=$('historyDate').value||today(),list=data.sales.filter(s=>saleDate(s)===d);
- $('historyCount').textContent=list.length+' transactions';
- $('historyRevenue').textContent=money(list.reduce((a,s)=>a+s.amount,0));
- $('historyTable').innerHTML=rows(list);
 }
 function renderPrediction(){
  const cutoff=Date.now()-30*86400000;
  const recent=data.sales.filter(s=>new Date(s.date).getTime()>=cutoff);
  $('forecast').innerHTML=data.stock.length?data.stock.map(p=>{
   const sold=recent.filter(s=>s.product.toLowerCase()===p.name.toLowerCase()).reduce((a,s)=>a+s.qty,0);
-  const daily=sold/30;
-  const message=daily?('Estimated stock cover: '+Math.floor(p.qty/daily)+' days'):'Insufficient sales history for an estimate';
-  return `<div class="action-card"><strong>${escapeHTML(p.name)}</strong> — ${p.qty} units<br><span class="muted">${message}</span></div>`;
- }).join(''):'<p class="empty">Add products to see stock estimates.</p>';
+  const perDay=sold/30;
+  const days=perDay?Math.ceil(p.qty/perDay):null;
+  const expiry=p.expiry?Math.ceil((new Date(p.expiry+'T23:59:59')-new Date())/86400000):null;
+  let advice=days===null?'Not enough sales history to estimate reorder date.':'At the recent sales rate, stock may last about '+days+' days.';
+  if(expiry!==null)advice+=' Expiry: '+(expiry<0?'already expired':expiry+' days remaining')+'.';
+  if(p.qty===0)advice+=' Replenishment needed now.';
+  else if(days!==null&&days<=7)advice+=' Consider ordering soon.';
+  return `<div class="action-card"><strong>${esc(p.name)}</strong> — ${p.qty} units<br><span class="muted">Sold in last 30 days: ${sold}. ${advice}</span></div>`;
+ }).join(''):'<p class="empty">Add products to generate stock insights.</p>';
 }
-function addCredit(event){
- event.preventDefault();
- const name=$('creditName').value.trim(),mobile=$('creditMobile').value.trim(),amount=Number($('creditAmount').value);
- if(!name||!/^\d{10}$/.test(mobile)||!Number.isFinite(amount)||amount<=0){toast('Enter a name, valid 10-digit mobile number and amount.');return}
- data.credits.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),name,mobile,amount,paid:0});
- saveData();$('creditForm').reset();refreshAll();toast('Udhaar entry added.');
+
+/* SALES */
+function recordSale(name,qty,amount,quiet=false){
+ name=String(name||'').trim();qty=Number(qty);amount=Number(amount);
+ if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(amount)||amount<=0){if(!quiet)toast('Enter valid sale details.');return false}
+ const p=data.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(!p){if(!quiet)toast('No stock available for the exact product name: '+name);return false}
+ if(p.qty<qty){if(!quiet)toast('Only '+p.qty+' units of '+p.name+' are available. Sale rejected.');return false}
+ p.qty-=qty;
+ data.sales.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),product:p.name,qty,amount,date:stamp()});
+ saveData();refreshAll();if(!quiet)toast('Sale recorded. Stock automatically reduced.');return true;
+}
+function saleSubmit(e){
+ e.preventDefault();
+ if(recordSale($('saleProduct').value,$('saleQty').value,$('saleAmount').value,true)){
+  $('saleForm').reset();refreshAll();toast('Sale recorded successfully.');
+ }else toast('Sale not recorded. Check product name and available stock.');
+}
+function rows(list){
+ if(!list.length)return '<tr><td colspan="4" class="empty">No records found.</td></tr>';
+ return list.slice().reverse().map(s=>`<tr><td>${esc(s.product)}</td><td>${s.qty}</td><td>${money(s.amount)}</td><td>${dateTime(s.date)}</td></tr>`).join('');
+}
+function salesTab(t){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ ['daily','monthly','datewise','all'].forEach(x=>$('sales-'+x).classList.toggle('hidden',x!==t));
+ renderSales();
+}
+function renderSales(){
+ const daily=data.sales.filter(s=>dateOf(s.date)===today());
+ $('dailyCount').textContent=daily.length;
+ $('dailyRevenue').textContent=money(daily.reduce((a,s)=>a+s.amount,0));
+ $('dailyTable').innerHTML=rows(daily);
+ const groups={};
+ data.sales.forEach(s=>(groups[monthKey(dateOf(s.date))]??=[]).push(s));
+ $('monthCount').textContent=data.sales.length;
+ $('monthRevenue').textContent=money(data.sales.reduce((a,s)=>a+s.amount,0));
+ $('monthlyTable').innerHTML=Object.keys(groups).sort().reverse().map(m=>{
+  const list=groups[m],top=topProduct(list);
+  return `<tr><td>${m}</td><td>${list.length}</td><td>${money(list.reduce((a,s)=>a+s.amount,0))}</td><td>${esc(top||'—')}</td></tr>`;
+ }).join('')||'<tr><td colspan="4" class="empty">No monthly sales yet.</td></tr>';
+ openHistory();$('allSalesTable').innerHTML=rows(data.sales);
+}
+function openHistory(){
+ let list=data.sales;
+ const d=$('historyDate').value,m=$('historyMonth').value;
+ if(d)list=list.filter(s=>dateOf(s.date)===d);
+ else if(m)list=list.filter(s=>monthKey(dateOf(s.date))===m);
+ $('historyCount').textContent=list.length+' transactions';
+ $('historyRevenue').textContent=money(list.reduce((a,s)=>a+s.amount,0));
+ $('historyTable').innerHTML=rows(list);
+}
+
+/* SUPPLIER PURCHASES */
+function purchaseSubmit(e){
+ e.preventDefault();
+ const supplier=$('supplierName').value.trim(),product=$('purchaseProduct').value.trim();
+ const qty=Number($('purchaseQty').value),cost=Number($('purchaseCost').value),expiry=$('purchaseExpiry').value;
+ if(!supplier||!product||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0){toast('Check supplier and purchase details.');return}
+ data.purchases.push({supplier,product,qty,cost,expiry,date:stamp()});
+ addStock(product,qty,qty?cost/qty:0,expiry,true);
+ saveData();$('purchaseForm').reset();refreshAll();toast('Purchase recorded and stock updated.');
+}
+function renderPurchases(){
+ $('purchaseTable').innerHTML=data.purchases.length?data.purchases.slice().reverse().map(p=>`<tr><td>${esc(p.supplier)}</td><td>${esc(p.product)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${dateTime(p.date)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No supplier purchases recorded.</td></tr>';
+}
+
+/* UDHAAR */
+function addCredit(name,mobile,product,qty,amount){
+ name=String(name||'').trim();mobile=String(mobile||'').trim();product=String(product||'').trim();
+ qty=Number(qty);amount=Number(amount);
+ if(!name||!/^\d{10}$/.test(mobile)||!product||!Number.isInteger(qty)||qty<1||!Number.isFinite(amount)||amount<=0){toast('Enter valid customer, mobile, product, quantity and amount.');return false}
+ data.credits.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),name,mobile,product,qty,amount,paid:0,takenAt:stamp()});
+ saveData();refreshAll();return true;
+}
+function creditSubmit(e){
+ e.preventDefault();
+ if(addCredit($('creditName').value,$('creditMobile').value,$('creditProduct').value,$('creditQty').value,$('creditAmount').value)){
+  $('creditForm').reset();toast('Customer Udhaar recorded.');
+ }
 }
 function repay(id){
  const c=data.credits.find(x=>x.id===id);if(!c)return;
- const remaining=c.amount-c.paid;
- const raw=prompt('Outstanding: '+money(remaining)+'\nEnter repayment amount:');
+ const due=c.amount-c.paid;
+ const raw=prompt('Outstanding amount: '+money(due)+'\nEnter amount returned:');
  if(raw===null)return;
  const amount=Number(raw);
- if(!Number.isFinite(amount)||amount<=0||amount>remaining){toast('Enter a valid repayment amount.');return}
- c.paid+=amount;saveData();refreshAll();toast('Repayment recorded.');
+ if(!Number.isFinite(amount)||amount<=0||amount>due){toast('Enter a valid repayment amount.');return}
+ c.paid+=amount;
+ data.repayments.push({creditId:id,customer:c.name,amount,date:stamp()});
+ saveData();refreshAll();toast('Repayment recorded.');
 }
 function renderCredits(){
- $('creditTable').innerHTML=data.credits.length?data.credits.map(c=>{
+ $('creditTable').innerHTML=data.credits.length?data.credits.slice().reverse().map(c=>{
   const due=c.amount-c.paid;
-  return `<tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.mobile)}</td><td>${money(c.amount)}</td><td>${money(due)}</td><td>${due>0?`<button class="small-btn" onclick="repay('${c.id}')">Record Repayment</button>`:'<span class="badge">Paid</span>'}</td></tr>`;
- }).join(''):'<tr><td colspan="5" class="empty">No Udhaar entries yet.</td></tr>';
+  return `<tr><td>${esc(c.name)}</td><td>${esc(c.mobile)}</td><td>${esc(c.product)}</td><td>${c.qty}</td><td>${money(c.amount)}</td><td>${money(due)}</td><td>${dateTime(c.takenAt)}</td><td>${due>0?`<button class="secondary" onclick="repay('${c.id}')">Repayment</button>`:'<span class="badge">Paid</span>'}</td></tr>`;
+ }).join(''):'<tr><td colspan="8" class="empty">No customer Udhaar entries.</td></tr>';
+ $('repaymentTable').innerHTML=data.repayments.length?data.repayments.slice().reverse().map(r=>`<tr><td>${esc(r.customer)}</td><td>${money(r.amount)}</td><td>${dateTime(r.date)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No repayments yet.</td></tr>';
+}
+
+/* REPORT CALENDAR */
+function setupReportFilters(){
+ const year=$('reportYear'),month=$('reportMonth');
+ const years=new Set([new Date().getFullYear()]);
+ data.sales.forEach(s=>years.add(new Date(s.date).getFullYear()));
+ year.innerHTML=[...years].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join('');
+ month.innerHTML='<option value="all">All Months</option>'+months.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
+ year.value=new Date().getFullYear();month.value='all';
+}
+function topProduct(list){
+ const totals={};
+ list.forEach(s=>totals[s.product]=(totals[s.product]||0)+s.qty);
+ return Object.keys(totals).sort((a,b)=>totals[b]-totals[a])[0]||'';
 }
 function renderReports(){
- const revenue=data.sales.reduce((a,s)=>a+s.amount,0);
- $('reportRevenue').textContent=money(revenue);
- $('reportTransactions').textContent=data.sales.length;
- $('reportUnits').textContent=data.sales.reduce((a,s)=>a+s.qty,0);
- $('reportInventory').textContent=data.stock.reduce((a,p)=>a+p.qty,0);
- const days={},months={};
- data.sales.forEach(s=>{
-  const d=saleDate(s),m=monthKey(d);
-  days[d]=(days[d]||0)+s.amount;months[m]=(months[m]||0)+s.amount;
+ if(!$('reportYear').options.length)setupReportFilters();
+ const year=$('reportYear').value||String(new Date().getFullYear());
+ const month=$('reportMonth').value||'all';
+ const chosenDate=$('reportDate').value;
+ let list=data.sales.filter(s=>{
+  const d=dateOf(s.date);
+  return d.startsWith(year+'-')&&(month==='all'||d.slice(5,7)===month);
  });
- $('reportDaily').innerHTML=Object.keys(days).sort().reverse().map(d=>`<p>${d} — <strong>${money(days[d])}</strong></p>`).join('')||'<p class="empty">No sales recorded.</p>';
- $('reportMonthly').innerHTML=Object.keys(months).sort().reverse().map(m=>`<p>${m} — <strong>${money(months[m])}</strong></p>`).join('')||'<p class="empty">No sales recorded.</p>';
+ if(chosenDate)list=list.filter(s=>dateOf(s.date)===chosenDate);
+ const revenue=list.reduce((a,s)=>a+s.amount,0);
+ $('reportRevenue').textContent=money(revenue);
+ $('reportTransactions').textContent=list.length;
+ $('reportUnits').textContent=list.reduce((a,s)=>a+s.qty,0);
+ $('reportInventory').textContent=data.stock.reduce((a,p)=>a+p.qty,0);
+ $('topProduct').textContent=topProduct(list)||'—';
+ const days={};
+ list.forEach(s=>{const d=dateOf(s.date);days[d]=(days[d]||0)+s.amount});
+ const best=Object.keys(days).sort((a,b)=>days[b]-days[a])[0];
+ $('bestDay').textContent=best?dateLabel(best):'—';
+ $('reportTable').innerHTML=rows(list);
+ const products={};
+ list.forEach(s=>{
+  if(!products[s.product])products[s.product]={qty:0,amount:0};
+  products[s.product].qty+=s.qty;products[s.product].amount+=s.amount;
+ });
+ $('productAnalysis').innerHTML=Object.keys(products).length?Object.entries(products).sort((a,b)=>b[1].qty-a[1].qty).map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.qty}</td><td>${money(v.amount)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No products sold in this period.</td></tr>';
+ const monthly={};
+ list.forEach(s=>{const m=monthKey(dateOf(s.date));monthly[m]=(monthly[m]||0)+s.amount});
+ const values=Object.entries(monthly).sort((a,b)=>a[0].localeCompare(b[0]));
+ const max=Math.max(1,...values.map(x=>x[1]));
+ $('monthlyChart').innerHTML=values.length?values.map(([m,v])=>`<div class="bar-wrap"><span class="bar-label">${money(v)}</span><div class="bar" style="height:${Math.max(3,v/max*125)}px"></div><span class="bar-label">${m}</span></div>`).join(''):'<span class="muted">No sales data available for this period.</span>';
 }
+
+/* CSV EXPORT */
+function exportCSV(kind){
+ let headers,records;
+ if(kind==='purchases'){
+  headers=['Supplier','Product','Quantity','Cost','Date & Time'];
+  records=data.purchases.map(p=>[p.supplier,p.product,p.qty,p.cost,dateTime(p.date)]);
+ }else{
+  headers=['Product','Quantity','Revenue','Date & Time'];
+  records=data.sales.map(s=>[s.product,s.qty,s.amount,dateTime(s.date)]);
+ }
+ const csv=[headers,...records].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='GreenGrocer-'+kind+'.csv';a.click();URL.revokeObjectURL(url);
+}
+
+/* DASHBOARD */
 function refreshAll(){
- const todaySales=data.sales.filter(s=>saleDate(s)===today());
- $('dashToday').textContent=money(todaySales.reduce((a,s)=>a+s.amount,0));
- $('dashTransactions').textContent=todaySales.length;
+ const list=data.sales.filter(s=>dateOf(s.date)===today());
+ $('dashToday').textContent=money(list.reduce((a,s)=>a+s.amount,0));
+ $('dashTransactions').textContent=list.length;
  $('dashProducts').textContent=data.stock.length;
  $('dashLow').textContent=data.stock.filter(p=>p.qty<=5).length;
  $('dashCredit').textContent=money(data.credits.reduce((a,c)=>a+c.amount-c.paid,0));
  $('dashUnits').textContent=data.stock.reduce((a,p)=>a+p.qty,0);
  $('recentSales').innerHTML=rows(data.sales.slice(-5));
- renderStock();renderSales();renderCredits();renderReports();
-}
-function exportCSV(){
- const rows=[['Product','Quantity','Amount','Date and Time']];
- data.sales.forEach(s=>rows.push([s.product,s.qty,s.amount,saleTime(s)]));
- const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='GreenGrocer-Sales.csv';a.click();URL.revokeObjectURL(url);
+ renderStock();renderSales();renderCredits();renderPurchases();
+ if($('reportYear').options.length)renderReports();
 }
 
-/* ShopAI command assistant */
-function addMessage(message,type){
- const el=document.createElement('div');el.className='message '+type;el.textContent=message;
+/* MULTILINGUAL INTERFACE LABELS AND VOICE LANGUAGE */
+const translations={
+ 'en-IN':{welcome:'Welcome',sales:'Sales',stock:'Stock',udhaar:'Udhaar',reports:'Reports',assistant:'ShopAI Assistant'},
+ 'kn-IN':{welcome:'ಸ್ವಾಗತ',sales:'ಮಾರಾಟ',stock:'ಸರಕು',udhaar:'ಸಾಲ',reports:'ವರದಿಗಳು',assistant:'ShopAI ಸಹಾಯಕ'},
+ 'hi-IN':{welcome:'स्वागत है',sales:'बिक्री',stock:'स्टॉक',udhaar:'उधार',reports:'रिपोर्ट',assistant:'ShopAI सहायक'},
+ 'te-IN':{welcome:'స్వాగతం',sales:'అమ్మకాలు',stock:'స్టాక్',udhaar:'అప్పు',reports:'నివేదికలు',assistant:'ShopAI సహాయకుడు'},
+ 'ta-IN':{welcome:'வரவேற்கிறோம்',sales:'விற்பனை',stock:'இருப்பு',udhaar:'கடன்',reports:'அறிக்கைகள்',assistant:'ShopAI உதவியாளர்'}
+};
+function changeLanguage(){
+ const t=translations[$('language').value]||translations['en-IN'];
+ const labels=['dashboard','sales','stock','udhaar','reports'];
+ document.querySelectorAll('.nav button').forEach((b,i)=>{
+  const icons=['▦','↗','▤','₹','▥'];
+  const names=[t.welcome,t.sales,t.stock,t.udhaar,t.reports];
+  b.textContent=icons[i]+' '+(i===0?'Dashboard':names[i]);
+ });
+ $('aiStatus').textContent='Voice language: '+$('language').selectedOptions[0].text;
+}
+
+/* SHOPAI: TEXT AND VOICE COMMANDS */
+function say(message){
+ const el=document.createElement('div');el.className='message bot';el.textContent=message;
  $('chatLog').appendChild(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;
 }
 function sendAI(){
  const input=$('aiInput'),q=input.value.trim();if(!q)return;
- input.value='';addMessage(q,'user');handleAI(q);
+ input.value='';
+ const el=document.createElement('div');el.className='message user';el.textContent=q;
+ $('chatLog').appendChild(el);handleAI(q);
 }
 function handleAI(command){
- const q=command.toLowerCase().trim();
+ let q=command.toLowerCase().trim();
+ q=q.replace(/^(shopai|shopper)[,\s]*/i,'').trim();
+ if(!q){say('Yes! I am listening. What would you like me to do?');return}
 
- if(q.includes('open dashboard')||q==='dashboard'){go('dashboard');addMessage('Opening Dashboard.','bot');return}
- if(q.includes('open stock')||q==='stock'||q.includes('show stock')){go('stock');addMessage('Opening your Stock section.','bot');return}
- if(q.includes('open sales')||q==='sales'){go('sales');addMessage('Opening your Sales section.','bot');return}
- if(q.includes('daily sales')||q.includes('today sales')){go('sales');salesTab('daily');addMessage('Here are your daily sales. Revenue: '+$('dailyRevenue').textContent,'bot');return}
- if(q.includes('monthly sales')){go('sales');salesTab('monthly');addMessage('Here is your monthly sales summary.','bot');return}
- if(q.includes('date-wise')||q.includes('date wise')||q.includes('sales history')){go('sales');salesTab('datewise');addMessage('Choose a date to view the sales history.','bot');return}
- if(q.includes('all sales')){go('sales');salesTab('all');addMessage('Showing all recorded sales.','bot');return}
- if(q.includes('open udhaar')||q.includes('open credit')){go('udhaar');addMessage('Opening Udhaar management.','bot');return}
- if(q.includes('open reports')||q.includes('show reports')){go('reports');addMessage('Opening your Reports.','bot');return}
+ if(q.includes('open dashboard')||q==='dashboard'){go('dashboard');say('Opening Dashboard.');return}
+ if(q.includes('open stock')||q==='stock'||q.includes('show stock')){go('stock');say('Opening Stock Management.');return}
+ if(q.includes('open sales')||q==='sales'){go('sales');say('Opening Sales Management.');return}
+ if(q.includes('open udhaar')||q.includes('open credit')){go('udhaar');say('Opening Customer Udhaar.');return}
+ if(q.includes('open reports')||q.includes('show reports')){go('reports');say('Opening Reports.');return}
+ if(q.includes('daily sales')||q.includes('today sales')||q.includes('earn today')||q.includes('earned today')){
+  const l=data.sales.filter(s=>dateOf(s.date)===today());
+  go('sales');salesTab('daily');
+  say('Today you recorded '+l.length+' sales transactions with total revenue of '+money(l.reduce((a,s)=>a+s.amount,0))+'.');return;
+ }
+ if(q.includes('monthly sales')||q.includes('monthly revenue')){
+  const m=monthKey(today()),l=data.sales.filter(s=>monthKey(dateOf(s.date))===m);
+  go('sales');salesTab('monthly');
+  say('This month revenue is '+money(l.reduce((a,s)=>a+s.amount,0))+'.');return;
+ }
+ if(q.includes('top selling')||q.includes('sold the most')||q.includes('best selling')){
+  const p=topProduct(data.sales);say(p?'Your top-selling product by quantity is '+p+'.':'No sales data yet.');return;
+ }
  if(q.includes('low stock')){
-  const low=data.stock.filter(p=>p.qty<=5);
-  addMessage(low.length?'Low stock: '+low.map(p=>p.name+' ('+p.qty+')').join(', '):'No low-stock products right now.','bot');return;
+  const l=data.stock.filter(p=>p.qty<=5);
+  say(l.length?'Low stock products: '+l.map(p=>p.name+' ('+p.qty+' units)').join(', '):'No low-stock products right now.');return;
+ }
+ if(q.includes('expiry')||q.includes('expire')){
+  const l=data.stock.filter(p=>p.expiry);
+  say(l.length?l.map(p=>p.name+': expiry '+p.expiry).join('\n'):'No expiry dates have been entered.');return;
  }
  if(q.includes('total revenue')||q.includes('total sales')){
-  addMessage('Total recorded revenue: '+money(data.sales.reduce((a,s)=>a+s.amount,0)),'bot');return;
+  say('Your total recorded revenue is '+money(data.sales.reduce((a,s)=>a+s.amount,0))+'.');return;
  }
  if(q.includes('how many products')||q.includes('total products')){
-  addMessage('You have '+data.stock.length+' different products in your inventory.','bot');return;
+  say('You have '+data.stock.length+' different products in stock.');return;
  }
 
- // Supports commands such as: Sell 2 rice for 120
- const match=q.match(/^sell\s+(\d+)\s+(.+?)\s+for\s+(\d+(?:\.\d{1,2})?)$/i);
- if(match){
-  const qty=Number(match[1]),name=match[2].trim(),amount=Number(match[3]);
-  const ok=recordSale(name,qty,amount);
-  if(ok)addMessage('Sale completed: '+qty+' units of '+name+' for '+money(amount)+'. Stock has been updated.','bot');
-  else addMessage('I could not record that sale. Please check the stock and product name.','bot');
+ // Sale command: "Sell 2 rice for 120"
+ let m=q.match(/^(?:please\s+)?sell\s+(\d+)\s+(.+?)\s+for\s+(\d+(?:\.\d{1,2})?)$/i);
+ if(m){
+  const ok=recordSale(m[2],Number(m[1]),Number(m[3]),true);
+  if(ok)say('Sale completed: '+m[1]+' units of '+m[2]+' for '+money(m[3])+'. Inventory has been updated.');
+  else say('Sale not recorded. Check the exact product name and available stock.');
   return;
  }
-
- if(q==='help'||q.includes('what can you do')){
-  addMessage('I can help you with:\n• Open Dashboard\n• Open Stock\n• Open Sales\n• Show Daily Sales\n• Show Monthly Sales\n• Show Date-wise History\n• Show Low Stock\n• Open Udhaar\n• Open Reports\n• Total Revenue\n• Sell 2 rice for 120\n\nUse the exact product name and available quantity when recording a sale.','bot');return;
+ // Stock command: "Add 10 rice stock cost 40"
+ m=q.match(/^add\s+(\d+)\s+(.+?)\s+stock(?:\s+cost\s+(\d+(?:\.\d+)?))?$/i);
+ if(m){
+  if(addStock(m[2],Number(m[1]),Number(m[3]||0),'',true))say('Added '+m[1]+' units of '+m[2]+' to stock.');
+  return;
  }
- addMessage('I did not understand that command. Type "help" to see what I can do.','bot');
+ // Customer credit command: "Udhaar Ravi 2 rice 100 9876543210"
+ m=q.match(/^udhaar\s+(.+?)\s+(\d+)\s+(.+?)\s+(\d+(?:\.\d+)?)\s+(\d{10})$/i);
+ if(m){
+  if(addCredit(m[1],m[5],m[3],Number(m[2]),Number(m[4])))say('Udhaar recorded for '+m[1]+'.');
+  return;
+ }
+ if(q==='help'||q.includes('what can you do')){
+  say('I can:\n• Open Dashboard, Sales, Stock, Udhaar and Reports\n• Show Daily Sales and Monthly Sales\n• Tell you total revenue\n• Identify your top-selling product\n• Check low stock and expiry dates\n• Record a sale: Sell 2 rice for 120\n• Add stock: Add 10 rice stock cost 40\n• Record credit: Udhaar Ravi 2 rice 100 9876543210\n\nUse exact product names for transactions.');
+  return;
+ }
+ say('I could not understand that request. Type "help" to see commands, or try asking about sales, stock, expiry or revenue.');
 }
+let recognition=null;
 function listenAI(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$('aiStatus').textContent='Speech recognition is not supported in this browser. Try Chrome.';return}
- const recognition=new SR();recognition.lang='en-IN';recognition.interimResults=false;
- recognition.onstart=()=>$('aiStatus').textContent='Listening...';
- recognition.onresult=e=>{$('aiInput').value=e.results[0][0].transcript;sendAI()};
- recognition.onerror=()=>$('aiStatus').textContent='Microphone error. Check browser permission.';
- recognition.onend=()=>$('aiStatus').textContent='Voice input ready.';
+ if(!SR){$('aiStatus').textContent='Speech recognition is unavailable in this browser. Please use Chrome.';return}
+ if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new SR();
+ recognition.lang=$('language').value;
+ recognition.continuous=true;
+ recognition.interimResults=false;
+ recognition.onstart=()=>$('aiStatus').textContent='Listening for ShopAI or Shopper...';
+ recognition.onresult=e=>{
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   if(!e.results[i].isFinal)continue;
+   const spoken=e.results[i][0].transcript.trim();
+   $('aiInput').value=spoken;
+   let clean=spoken.toLowerCase();
+   if(clean.includes('shopai')||clean.includes('shopper')){
+    const command=spoken.replace(/shopai|shopper/ig,'').trim();
+    if(command){$('aiInput').value=command;sendAI()}
+    else say('Yes, I am listening. Tell me your command.');
+   }else{
+    // The microphone remains active; commands without a wake word are accepted too.
+    sendAI();
+   }
+  }
+ };
+ recognition.onerror=e=>$('aiStatus').textContent='Voice error: '+e.error+'. Check microphone permission.';
+ recognition.onend=()=>$('aiStatus').textContent='Voice session ended. Press Voice to listen again.';
  recognition.start();
 }
 
+/* EVENT CONNECTIONS */
 $('registerForm').addEventListener('submit',register);
-$('saleForm').addEventListener('submit',e=>{
- e.preventDefault();
- const ok=recordSale($('saleProduct').value,$('saleQty').value,$('saleAmount').value);
- if(ok)$('saleForm').reset();
-});
-$('stockForm').addEventListener('submit',addStock);
-$('creditForm').addEventListener('submit',addCredit);
-$('historyDate').addEventListener('change',openDate);
+$('saleForm').addEventListener('submit',saleSubmit);
+$('stockForm').addEventListener('submit',stockSubmit);
+$('creditForm').addEventListener('submit',creditSubmit);
+$('purchaseForm').addEventListener('submit',purchaseSubmit);
+$('historyDate').addEventListener('change',openHistory);
+$('historyMonth').addEventListener('change',()=>{$('historyDate').value='';openHistory()});
 $('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI()});
 
 loadData();
-startApp();
+setTimeout(()=>{
+ $('splash').style.display='none';
+ startApp();
+},1400);
 </script>
 </body>
 </html>
